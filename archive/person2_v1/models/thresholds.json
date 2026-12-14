@@ -1,0 +1,26 @@
+{
+  "dt": {
+    "threshold": 0.20701168614357263,
+    "score_type": "probability"
+  },
+  "svm": {
+    "threshold": -0.6030196490777195,
+    "score_type": "decision_function"
+  },
+  "knn": {
+    "threshold": 0.5445379383651918,
+    "score_type": "probability"
+  },
+  "lr": {
+    "threshold": 0.1997340646529266,
+    "score_type": "probability"
+  },
+  "rf": {
+    "threshold": 0.5001463491263555,
+    "score_type": "probability"
+  },
+  "xgb": {
+    "threshold": 0.7126295566558838,
+    "score_type": "probability"
+  }
+}

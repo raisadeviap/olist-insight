@@ -1,0 +1,108 @@
+{
+  "model_name": "xgb",
+  "model_label": "XGBoost",
+  "created": "2026-12-06T10:55:42",
+  "feature_set": "C_tanpa_purchase_month",
+  "features_in_order": [
+    "customer_state",
+    "customer_lng",
+    "customer_lat",
+    "distance_km",
+    "same_state",
+    "total_freight",
+    "seller_prior_late_rate",
+    "est_days",
+    "seller_state",
+    "seller_lat",
+    "product_category",
+    "seller_prior_orders",
+    "payment_value",
+    "seller_lng",
+    "same_region",
+    "avg_product_weight_g",
+    "total_volume_cm3",
+    "unique_sellers",
+    "avg_photos_qty",
+    "unique_products",
+    "freight_ratio"
+  ],
+  "categorical_features": [
+    "customer_state",
+    "seller_state",
+    "product_category"
+  ],
+  "numeric_features": [
+    "customer_lng",
+    "customer_lat",
+    "distance_km",
+    "same_state",
+    "total_freight",
+    "seller_prior_late_rate",
+    "est_days",
+    "seller_lat",
+    "seller_prior_orders",
+    "payment_value",
+    "seller_lng",
+    "same_region",
+    "avg_product_weight_g",
+    "total_volume_cm3",
+    "unique_sellers",
+    "avg_photos_qty",
+    "unique_products",
+    "freight_ratio"
+  ],
+  "target": "is_late_delivery",
+  "threshold": 0.7126295566558838,
+  "score_type": "probability",
+  "threshold_selected_on": "validation",
+  "success_criteria": {
+    "recall_late_min": null,
+    "pr_auc_lift_min": 1.5
+  },
+  "metrics_test": {
+    "pr_auc": 0.0567,
+    "roc_auc": 0.5538,
+    "recall_late": 0.2274,
+    "precision_late": 0.0553,
+    "f1_late": 0.089,
+    "accuracy": 0.8005,
+    "baseline_pr_auc": 0.0428
+  },
+  "split": [
+    {
+      "set": "train",
+      "baris": "67529",
+      "mulai": "2016-09-15",
+      "akhir": "2018-04-15",
+      "late_rate": "0.0783"
+    },
+    {
+      "set": "val",
+      "baris": "14470",
+      "mulai": "2018-04-15",
+      "akhir": "2018-06-21",
+      "late_rate": "0.0431"
+    },
+    {
+      "set": "test",
+      "baris": "14471",
+      "mulai": "2018-06-21",
+      "akhir": "2018-08-29",
+      "late_rate": "0.0428"
+    }
+  ],
+  "fast_mode": false,
+  "environment": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "pipeline_version": "1.1.0",
+    "random_seed": 42,
+    "xgboost": "3.4.1"
+  },
+  "requires_est_days_input": true,
+  "est_days_definition": "jumlah hari kalender dari tanggal pembelian sampai tanggal estimasi tiba yang diinformasikan ke pelanggan saat checkout",
+  "loading_note": "Pickle merujuk modul 'olist_pipeline' (Winsorizer) dan 'modeling' (UnderSampledClassifier): tambahkan folder src/ ke sys.path sebelum joblib.load()."
+}

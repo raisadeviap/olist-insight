@@ -1,0 +1,25 @@
+{
+  "pipeline_version": "1.0.0",
+  "raw_rows": {
+    "customers": 99441,
+    "geolocation": 1000163,
+    "order_items": 112650,
+    "payments": 103886,
+    "reviews": 99224,
+    "orders": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "category_translation": 71
+  },
+  "labeled_orders": 96470,
+  "dropped_no_items": 0,
+  "final_rows": 96470,
+  "late": 6534,
+  "on_time": 89936,
+  "late_rate": 0.06773,
+  "geo_imputed_orders": 477,
+  "purchase_range": [
+    "2016-09-15 12:16:38",
+    "2018-08-29 15:00:37"
+  ]
+}

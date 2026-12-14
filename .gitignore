@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# file besar: tidak perlu di-push untuk deploy (app hanya butuh prep.joblib + xgb_booster.json)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+
+models/knn.joblib
+# log aplikasi (dibuat saat runtime)
+logs/*
+!logs/.gitkeep
+.pytest_cache/

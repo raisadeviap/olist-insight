@@ -1,0 +1,402 @@
+{
+  "pipeline_version": "1.0.0",
+  "target": "is_late_delivery",
+  "id_and_split_columns": [
+    "order_id",
+    "order_purchase_timestamp"
+  ],
+  "categorical_features": {
+    "customer_state": [
+      "AC",
+      "AL",
+      "AM",
+      "AP",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RR",
+      "RS",
+      "SC",
+      "SE",
+      "SP",
+      "TO"
+    ],
+    "customer_region": [
+      "Center-West",
+      "North",
+      "Northeast",
+      "South",
+      "Southeast"
+    ],
+    "seller_state": [
+      "AM",
+      "BA",
+      "CE",
+      "DF",
+      "ES",
+      "GO",
+      "MA",
+      "MG",
+      "MS",
+      "MT",
+      "PA",
+      "PB",
+      "PE",
+      "PI",
+      "PR",
+      "RJ",
+      "RN",
+      "RO",
+      "RS",
+      "SC",
+      "SE",
+      "SP"
+    ],
+    "seller_region": [
+      "Center-West",
+      "North",
+      "Northeast",
+      "South",
+      "Southeast"
+    ],
+    "product_category": [
+      "agro_industry_and_commerce",
+      "air_conditioning",
+      "art",
+      "arts_and_craftmanship",
+      "audio",
+      "auto",
+      "baby",
+      "bed_bath_table",
+      "books_general_interest",
+      "books_imported",
+      "books_technical",
+      "cds_dvds_musicals",
+      "christmas_supplies",
+      "cine_photo",
+      "computers",
+      "computers_accessories",
+      "consoles_games",
+      "construction_tools_construction",
+      "construction_tools_lights",
+      "construction_tools_safety",
+      "cool_stuff",
+      "costruction_tools_garden",
+      "costruction_tools_tools",
+      "diapers_and_hygiene",
+      "drinks",
+      "dvds_blu_ray",
+      "electronics",
+      "fashio_female_clothing",
+      "fashion_bags_accessories",
+      "fashion_childrens_clothes",
+      "fashion_male_clothing",
+      "fashion_shoes",
+      "fashion_sport",
+      "fashion_underwear_beach",
+      "fixed_telephony",
+      "flowers",
+      "food",
+      "food_drink",
+      "furniture_bedroom",
+      "furniture_decor",
+      "furniture_living_room",
+      "furniture_mattress_and_upholstery",
+      "garden_tools",
+      "health_beauty",
+      "home_appliances",
+      "home_appliances_2",
+      "home_comfort_2",
+      "home_confort",
+      "home_construction",
+      "housewares",
+      "industry_commerce_and_business",
+      "kitchen_dining_laundry_garden_furniture",
+      "la_cuisine",
+      "luggage_accessories",
+      "market_place",
+      "music",
+      "musical_instruments",
+      "office_furniture",
+      "party_supplies",
+      "pc_gamer",
+      "perfumery",
+      "pet_shop",
+      "portable_kitchen_food_preparers",
+      "security_and_services",
+      "signaling_and_security",
+      "small_appliances",
+      "small_appliances_home_oven_and_coffee",
+      "sports_leisure",
+      "stationery",
+      "tablets_printing_image",
+      "telephony",
+      "toys",
+      "unknown",
+      "watches_gifts"
+    ],
+    "payment_type": [
+      "boleto",
+      "credit_card",
+      "debit_card",
+      "unknown",
+      "voucher"
+    ]
+  },
+  "numeric_features": {
+    "customer_lat": {
+      "dtype": "float64",
+      "min": -33.69072898687349,
+      "max": 3.844979873673643,
+      "median": -22.923555169599965,
+      "n_missing": 0
+    },
+    "customer_lng": {
+      "dtype": "float64",
+      "min": -72.67062115639648,
+      "max": -34.79934670652506,
+      "median": -46.633719378988985,
+      "n_missing": 0
+    },
+    "seller_lat": {
+      "dtype": "float64",
+      "min": -32.07383966558913,
+      "max": -2.50170334595348,
+      "median": -23.423345999999995,
+      "n_missing": 0
+    },
+    "seller_lng": {
+      "dtype": "float64",
+      "min": -63.89325965174008,
+      "max": -34.85550394927579,
+      "median": -46.74431828608442,
+      "n_missing": 0
+    },
+    "distance_km": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 3398.552914388991,
+      "median": 435.2129376057988,
+      "n_missing": 0
+    },
+    "same_state": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "n_missing": 0
+    },
+    "same_region": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "geo_imputed": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "n_missing": 0
+    },
+    "total_items": {
+      "dtype": "int64",
+      "min": 1.0,
+      "max": 21.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "unique_products": {
+      "dtype": "int64",
+      "min": 1.0,
+      "max": 8.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "unique_sellers": {
+      "dtype": "int64",
+      "min": 1.0,
+      "max": 5.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "n_categories": {
+      "dtype": "int64",
+      "min": 1.0,
+      "max": 3.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "total_price": {
+      "dtype": "float64",
+      "min": 0.85,
+      "max": 13440.0,
+      "median": 86.5,
+      "n_missing": 0
+    },
+    "total_freight": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1794.96,
+      "median": 17.17,
+      "n_missing": 0
+    },
+    "avg_product_price": {
+      "dtype": "float64",
+      "min": 0.85,
+      "max": 6735.0,
+      "median": 79.0,
+      "n_missing": 0
+    },
+    "max_item_price": {
+      "dtype": "float64",
+      "min": 0.85,
+      "max": 6735.0,
+      "median": 79.05,
+      "n_missing": 0
+    },
+    "freight_ratio": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 21.447058823529414,
+      "median": 0.22437395659432388,
+      "n_missing": 0
+    },
+    "total_weight_g": {
+      "dtype": "float64",
+      "min": 2.0,
+      "max": 184400.0,
+      "median": 750.0,
+      "n_missing": 0
+    },
+    "avg_product_weight_g": {
+      "dtype": "float64",
+      "min": 2.0,
+      "max": 40425.0,
+      "median": 700.0,
+      "n_missing": 0
+    },
+    "total_volume_cm3": {
+      "dtype": "float64",
+      "min": 168.0,
+      "max": 1476000.0,
+      "median": 7250.0,
+      "n_missing": 0
+    },
+    "avg_photos_qty": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 20.0,
+      "median": 1.5,
+      "n_missing": 0
+    },
+    "payment_value": {
+      "dtype": "float64",
+      "min": 9.59,
+      "max": 13664.08,
+      "median": 105.28,
+      "n_missing": 0
+    },
+    "payment_installments": {
+      "dtype": "float64",
+      "min": 1.0,
+      "max": 24.0,
+      "median": 2.0,
+      "n_missing": 0
+    },
+    "n_payments": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 26.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "n_payment_types": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0,
+      "n_missing": 0
+    },
+    "purchase_hour": {
+      "dtype": "int32",
+      "min": 0.0,
+      "max": 23.0,
+      "median": 15.0,
+      "n_missing": 0
+    },
+    "purchase_dayofweek": {
+      "dtype": "int32",
+      "min": 0.0,
+      "max": 6.0,
+      "median": 3.0,
+      "n_missing": 0
+    },
+    "purchase_month": {
+      "dtype": "int32",
+      "min": 1.0,
+      "max": 12.0,
+      "median": 6.0,
+      "n_missing": 0
+    },
+    "is_weekend": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "n_missing": 0
+    },
+    "seller_prior_orders": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1781.0,
+      "median": 51.0,
+      "n_missing": 0
+    },
+    "seller_prior_late_rate": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.03125,
+      "n_missing": 5265
+    }
+  },
+  "optional_high_cardinality_not_recommended": [
+    "customer_zip_code_prefix",
+    "seller_zip_code_prefix"
+  ],
+  "forbidden_features": [
+    "order_delivered_customer_date",
+    "order_delivered_carrier_date",
+    "order_approved_at",
+    "order_status",
+    "review_score",
+    "review_comment_message",
+    "review_comment_title",
+    "review_creation_date",
+    "review_answer_timestamp",
+    "shipping_limit_date",
+    "order_estimated_delivery_date",
+    "order_id",
+    "customer_id",
+    "customer_unique_id",
+    "review_id",
+    "seller_id",
+    "product_id"
+  ]
+}

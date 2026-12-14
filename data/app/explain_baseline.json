@@ -1,0 +1,21 @@
+{
+ "source": "modus/median data train",
+ "values": {
+  "customer_state": "SP",
+  "customer_zip_code_prefix": null,
+  "seller_state": "SP",
+  "seller_zip_code_prefix": null,
+  "product_category": "bed_bath_table",
+  "purchase_month": 3,
+  "total_price": 85.0,
+  "total_freight": 16.79,
+  "payment_value": 104.19,
+  "unique_products": 1,
+  "unique_sellers": 1,
+  "avg_product_weight_g": 700.0,
+  "total_volume_cm3": 7733.0,
+  "avg_photos_qty": 1.6666666666666667,
+  "seller_prior_orders": 45.0,
+  "seller_prior_late_rate": 0.0224719101123595
+ }
+}

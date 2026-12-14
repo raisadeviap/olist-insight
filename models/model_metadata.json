@@ -1,0 +1,125 @@
+{
+  "model_name": "svm",
+  "model_label": "SVM",
+  "model_file": "best_model.joblib",
+  "created": "2026-12-12T02:22:42+00:00",
+  "feature_set": "B_core_kandidat",
+  "features_in_order": [
+    "customer_state",
+    "customer_lng",
+    "customer_lat",
+    "distance_km",
+    "same_state",
+    "total_freight",
+    "seller_prior_late_rate",
+    "seller_state",
+    "seller_lat",
+    "product_category",
+    "seller_prior_orders",
+    "purchase_month",
+    "payment_value",
+    "seller_lng",
+    "same_region",
+    "avg_product_weight_g",
+    "total_volume_cm3",
+    "unique_sellers",
+    "avg_photos_qty",
+    "unique_products",
+    "freight_ratio"
+  ],
+  "categorical_features": [
+    "customer_state",
+    "seller_state",
+    "product_category"
+  ],
+  "numeric_features": [
+    "customer_lng",
+    "customer_lat",
+    "distance_km",
+    "same_state",
+    "total_freight",
+    "seller_prior_late_rate",
+    "seller_lat",
+    "seller_prior_orders",
+    "purchase_month",
+    "payment_value",
+    "seller_lng",
+    "same_region",
+    "avg_product_weight_g",
+    "total_volume_cm3",
+    "unique_sellers",
+    "avg_photos_qty",
+    "unique_products",
+    "freight_ratio"
+  ],
+  "target": "is_late_delivery",
+  "threshold": -0.6969386736284933,
+  "score_type": "decision_function",
+  "display_scaler": {
+    "a": 6.052472909052474,
+    "b": 2.4270798321646465
+  },
+  "threshold_selected_on": "validation",
+  "threshold_rule": "F1 maksimum dengan recall Late >= 0,30",
+  "success_criteria": {
+    "recall_late_min": 0.3,
+    "pr_auc_lift_min": 1.5
+  },
+  "meets_criteria": {
+    "validation": true,
+    "test": false
+  },
+  "metrics_test": {
+    "pr_auc": 0.0469,
+    "baseline_pr_auc": 0.0428,
+    "lift_pr_auc": 1.0955,
+    "roc_auc": 0.4833,
+    "recall_late": 0.1371,
+    "precision_late": 0.0457,
+    "f1_late": 0.0685,
+    "accuracy": 0.8403,
+    "flagged_rate": 0.1286
+  },
+  "best_params": {
+    "nys__n_components": 200,
+    "nys__kernel": "poly",
+    "nys__gamma": 0.005,
+    "nys__degree": 2,
+    "clf__class_weight": null,
+    "clf__C": 1
+  },
+  "split": [
+    {
+      "set": "train",
+      "baris": "67529",
+      "mulai": "2016-09-15",
+      "akhir": "2018-04-15",
+      "late_rate": "0.0783"
+    },
+    {
+      "set": "val",
+      "baris": "14470",
+      "mulai": "2018-04-15",
+      "akhir": "2018-06-21",
+      "late_rate": "0.0431"
+    },
+    {
+      "set": "test",
+      "baris": "14471",
+      "mulai": "2018-06-21",
+      "akhir": "2018-08-29",
+      "late_rate": "0.0428"
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0",
+    "pipeline_version": "1.1.0",
+    "random_seed": 42
+  },
+  "uses_est_days": false,
+  "loading_note": "Tambahkan folder src/ ke sys.path sebelum joblib.load() (pickle merujuk olist_pipeline.Winsorizer dan modeling.UnderSampledClassifier)."
+}

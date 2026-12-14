@@ -1,0 +1,17 @@
+{
+  "dt": {
+    "threshold": 0.03987730061349693,
+    "score_type": "probability",
+    "feature_set": "B_core_kandidat"
+  },
+  "svm": {
+    "threshold": -0.6969386736284933,
+    "score_type": "decision_function",
+    "feature_set": "B_core_kandidat"
+  },
+  "knn": {
+    "threshold": 0.4062037261226604,
+    "score_type": "probability",
+    "feature_set": "B_core_kandidat"
+  }
+}

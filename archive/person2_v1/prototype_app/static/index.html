@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Delivery Risk — AI Logistics Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#6d28d9;--p2:#8b5cf6;--pl:#f3edff;--ink:#16113a;--mut:#6b6788;--line:#e8e4f5;--bg:#fbfaff;--red:#d92d20;--grn:#1e7a3c;--card:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,250,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;gap:10px;align-items:center}.logo i{width:36px;height:36px;border-radius:10px;background:var(--p);display:grid;place-items:center;color:#fff;font-style:normal}
+.logo b{display:block;font-size:15px;line-height:1.1}.logo small{font-size:9px;letter-spacing:.12em;color:var(--p);font-weight:700}
+nav ul{display:flex;gap:26px;list-style:none;font-size:13px;font-weight:500}nav ul a:hover{color:var(--p)}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 20px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn.pri{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 8px 20px -8px rgba(109,40,217,.6)}.btn.pri:hover{background:#5b21b6}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--p)}
+.hero p{color:var(--mut);margin:18px 0 26px;max-width:520px}.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:36px}.stats b{display:block;font-size:24px;color:var(--p)}.stats small{font-size:10px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.vis{background:linear-gradient(140deg,var(--pl),#e4d9ff);border-radius:24px;padding:28px;position:relative;min-height:300px;box-shadow:0 30px 60px -30px rgba(109,40,217,.45)}
+.chip-f{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px -12px rgba(22,17,58,.25);font-size:12px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.chip-f i{width:34px;height:34px;border-radius:50%;background:var(--pl);display:grid;place-items:center;font-style:normal}.chip-f b{display:block;font-size:13px}.chip-f span{color:var(--mut)}
+.route{margin-top:18px;height:120px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(109,40,217,.08) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(109,40,217,.08) 0 1px,transparent 1px 28px)}
+section{padding:64px 0}.tag{display:table;margin:0 auto 12px;background:var(--pl);color:var(--p);font-size:10px;font-weight:800;letter-spacing:.12em;padding:6px 14px;border-radius:99px}
+h2{text-align:center;font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:-.01em;max-width:700px;margin:0 auto 12px}
+.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 36px;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 30px -20px rgba(22,17,58,.25)}
+.card i{width:38px;height:38px;border-radius:10px;background:var(--pl);display:grid;place-items:center;font-style:normal;margin-bottom:14px}
+.card h3{font-size:15px;margin-bottom:6px}.card p{font-size:13px;color:var(--mut)}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:14px 8px}
+td{padding:14px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}tr.best td{background:var(--pl);font-weight:700}
+.pill{background:#e4d9ff;color:var(--p);font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.steps div{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.steps small{font-size:10px;color:var(--p);font-weight:800;letter-spacing:.1em}.steps b{display:block;margin:4px 0;font-size:14px}.steps span{font-size:12px;color:var(--mut)}
+/* uji prediksi */
+.lab{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.sec h4{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:16px}.sec h4 s{width:24px;height:24px;border-radius:7px;background:var(--p);color:#fff;font-size:11px;display:grid;place-items:center;text-decoration:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--p2);border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.chips button:hover{border-color:var(--p);color:var(--p)}
+.sum{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 40px -24px rgba(109,40,217,.4)}
+.sum h4{font-size:16px;margin-bottom:12px}.row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}.row span{color:var(--mut)}
+.res{margin-top:16px;border-radius:14px;padding:16px;background:linear-gradient(120deg,var(--pl),#fff);border:1px solid var(--line)}
+.res small{font-size:10px;letter-spacing:.1em;color:var(--mut);font-weight:700}.res h5{font-size:18px;margin:2px 0 10px}
+.bar{position:relative;height:10px;border-radius:99px;background:#ece8f8;margin:12px 0 6px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--p)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.fac{margin-top:14px}.fac div{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}.fac span{flex:1}.fac b{width:70px;height:6px;border-radius:9px;background:#eee;position:relative;overflow:hidden}.fac b i{position:absolute;top:0;bottom:0}
+.warn{font-size:11px;color:var(--mut);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:36px 24px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.lab{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr 1fr}nav ul{display:none}.sum{position:static}}
+@media(max-width:560px){.grid3,.steps,.g2{grid-template-columns:1fr}.stats{gap:22px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#home" class="logo"><i>📦</i><div><b>OLIST-RISK</b><small>AI LOGISTICS PLATFORM</small></div></a>
+  <ul><li><a href="#home">Beranda</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#model">Model</a></li><li><a href="#uji">Uji Prediksi</a></li></ul>
+  <a class="btn pri" href="#uji">Coba Prediksi →</a>
+</div></nav>
+
+<header class="wrap hero" id="home">
+  <div>
+    <h1>Antisipasi Keterlambatan Pengiriman dengan <em>Kecerdasan Buatan</em></h1>
+    <p>Prediksi risiko pesanan terlambat sejak checkout berdasarkan rute, ongkir, estimasi tiba, dan riwayat penjual, lengkap dengan penjelasan faktor penyebabnya.</p>
+    <div class="btns"><a class="btn pri" href="#uji">✦ Mulai Analisis Order</a><a class="btn" href="#model">📊 Lihat Metrik & Model</a></div>
+    <div class="stats"><div><b id="s-n">–</b><small>Order historis</small></div><div><b id="s-b">–</b><small>Late rate dasar</small></div><div><b id="s-f">–</b><small>Fitur model</small></div></div>
+  </div>
+  <div class="vis">
+    <div class="chip-f"><i>🛰️</i><div><b>Status Sistem</b><span>Inferensi XGBoost aktif</span></div></div>
+    <div class="chip-f"><i>🎯</i><div><b>PR-AUC Test</b><span id="v-pr">–</span></div></div>
+    <div class="route"></div>
+  </div>
+</header>
+
+<section id="tentang"><div class="wrap">
+  <span class="tag">TENTANG SISTEM</span><h2>Menjawab Tantangan Keterlambatan di E-Commerce</h2>
+  <p class="sub">Pengiriman lintas provinsi di Brasil membuat sebagian order tiba melewati estimasi. Proyek ini memakai data Olist 2016–2018 untuk menandai order berisiko sebelum dikirim.</p>
+  <div class="grid3">
+    <div class="card"><i>🗺️</i><h3>Cakupan 27 Provinsi</h3><p>Jarak penjual–pembeli dihitung dari titik tengah provinsi, ditambah indikator satu provinsi dan satu wilayah.</p></div>
+    <div class="card"><i>⏱️</i><h3>Estimasi Tiba</h3><p>Janji hari kalender yang ditampilkan ke pelanggan adalah sinyal terkuat model.</p></div>
+    <div class="card"><i>🛡️</i><h3>Tanpa Kebocoran Data</h3><p>Hanya fitur yang tersedia saat checkout. Pembagian data dilakukan secara temporal.</p></div>
+  </div>
+</div></section>
+
+<section id="fitur" style="background:#fff"><div class="wrap">
+  <span class="tag">FITUR UNGGULAN</span><h2>Fasilitas untuk Pemantauan Pengiriman</h2>
+  <p class="sub">Dirancang agar mudah dipakai tim operasional maupun analis.</p>
+  <div class="grid3">
+    <div class="card"><i>⚡</i><h3>Prediksi Instan</h3><p>Satu order dianalisis dalam hitungan milidetik lewat endpoint <code>/api/predict</code>.</p></div>
+    <div class="card"><i>🔍</i><h3>Penjelasan per Faktor</h3><p>Setiap hasil menampilkan faktor yang menaikkan atau menurunkan skor.</p></div>
+    <div class="card"><i>📈</i><h3>Pembanding Historis</h3><p>Skor dibandingkan late rate historis rute dan rata-rata keseluruhan.</p></div>
+    <div class="card"><i>🧪</i><h3>Skenario Cepat</h3><p>Chip sampel mengisi form otomatis untuk mencoba kasus umum.</p></div>
+    <div class="card"><i>🧩</i><h3>API Siap Pakai</h3><p>Respons JSON standar yang dapat dipanggil aplikasi lain.</p></div>
+    <div class="card"><i>🎨</i><h3>Antarmuka Responsif</h3><p>Tampilan rapi di desktop maupun ponsel.</p></div>
+  </div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <span class="tag">ARSITEKTUR & KOMPARASI</span><h2>Tolok Ukur Model Machine Learning</h2>
+  <p class="sub">Model dibandingkan pada data uji temporal. Model terpilih dipilih dari metrik validation.</p>
+  <div class="tbl"><table><thead><tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th><th>Recall</th><th>Precision</th><th>F1</th><th>Status</th></tr></thead><tbody id="mt"><tr><td colspan="7">Memuat…</td></tr></tbody></table></div>
+  <div class="steps">
+    <div><small>TAHAP 1</small><b>Fitur Checkout</b><span>21 fitur tersedia saat order dibuat</span></div>
+    <div><small>TAHAP 2</small><b>Winsorizing</b><span>Outlier numerik dipangkas</span></div>
+    <div><small>TAHAP 3</small><b>One-Hot & Imputasi</b><span>Kategori dan nilai kosong</span></div>
+    <div><small>TAHAP 4</small><b>XGBoost</b><span>200 pohon, ambang dari validation</span></div>
+  </div>
+</div></section>
+
+<section id="uji" style="background:#fff"><div class="wrap">
+  <span class="tag">UJI COBA LANGSUNG</span><h2>Analisis Risiko Order Real-Time</h2>
+  <p class="sub">Isi data checkout atau pilih sampel cepat untuk melihat risiko keterlambatan.</p>
+  <div class="chips" style="justify-content:center">
+    <button data-s="near">Rute Dekat (SP→SP)</button><button data-s="far">Lintas Pulau Jauh</button><button data-s="heavy">Barang Besar & Berat</button><button data-s="tight">Estimasi Mepet</button><button data-s="new">Penjual Baru</button>
+  </div>
+  <div class="lab">
+    <div>
+      <div class="sec"><h4><s>A</s>Rute Pengiriman</h4><div class="g2">
+        <div><label>Provinsi penjual (asal)</label><select id="sell"></select></div>
+        <div><label>Provinsi pembeli (tujuan)</label><select id="cust"></select></div></div></div>
+      <div class="sec"><h4><s>B</s>Produk & Biaya</h4><div class="g2">
+        <div style="grid-column:1/-1"><label>Kategori produk</label><select id="cat"></select></div>
+        <div><label>Harga barang (BRL)</label><input id="price" type="number" min="1" value="120"></div>
+        <div><label>Ongkir (BRL)</label><input id="freight" type="number" min="0" value="20"></div>
+        <div><label>Berat rata-rata (g)</label><input id="weight" type="number" min="1" value="1000"></div>
+        <div><label>Total volume (cm³)</label><input id="volume" type="number" min="1" value="5000"></div></div></div>
+      <div class="sec"><h4><s>C</s>Estimasi & Riwayat Penjual</h4><div class="g2">
+        <div><label>Estimasi hari tiba</label><input id="est" type="number" min="1" max="90" value="12"></div>
+        <div><label>Riwayat order penjual</label><input id="prior_n" type="number" min="0" value="50"></div>
+        <div><label>Late rate historis penjual (0–1)</label><input id="prior_late" type="number" min="0" max="1" step="0.01" value="0.05"></div>
+        <div><label>Jumlah foto produk</label><input id="photos" type="number" min="1" value="2"></div></div></div>
+    </div>
+    <aside class="sum">
+      <h4>Ringkasan Order</h4>
+      <div class="row"><span>Rute</span><b id="o-route">–</b></div>
+      <div class="row"><span>Subtotal produk</span><b id="o-price">–</b></div>
+      <div class="row"><span>Ongkir</span><b id="o-fr">–</b></div>
+      <div class="row"><span>Estimasi tiba</span><b id="o-est">–</b></div>
+      <button class="btn pri" id="go" style="width:100%;justify-content:center;margin-top:16px">→ Analisis Risiko Sekarang</button>
+      <div id="out"></div>
+      <p class="warn">Skor adalah indikator risiko relatif, bukan probabilitas terkalibrasi. Kemampuan model membedakan masih terbatas; gunakan sebagai sinyal awal.</p>
+    </aside>
+  </div>
+</div></section>
+<footer>Olist Delivery Risk · XGBoost · Data historis Olist 2016–2018 · Proyek pembelajaran</footer>
+
+<script>
+const $=id=>document.getElementById(id);let O;
+const fmt=n=>n.toLocaleString('id-ID'),pc=x=>(x*100).toFixed(1)+'%',br=n=>'R$ '+fmt(Math.round(n));
+function fill(sel,arr,def){sel.innerHTML=arr.map(a=>`<option>${a}</option>`).join('');if(def)sel.value=def}
+function sync(){$('o-route').textContent=$('sell').value+' → '+$('cust').value;$('o-price').textContent=br(+$('price').value||0);$('o-fr').textContent=br(+$('freight').value||0);$('o-est').textContent=($('est').value||'–')+' hari'}
+function routeDefaults(){const e=O.route_est[$('sell').value+'>'+$('cust').value];if(e)$('est').value=Math.round(e);const s=O.sellers[$('sell').value];if(s){$('prior_n').value=Math.round(s.prior_orders||0);$('prior_late').value=(s.prior_late??O.base).toFixed(2)}sync()}
+function catDefaults(){const c=O.cats[$('cat').value];if(c){$('weight').value=Math.round(c.w);$('volume').value=Math.round(c.v);$('photos').value=Math.round(c.p)||1;$('price').value=Math.round(c.price)}sync()}
+const S={near:{sell:'SP',cust:'SP',est:8,freight:12,price:90},far:{sell:'SP',cust:'AM',est:20,freight:90,price:150},
+heavy:{sell:'SP',cust:'BA',weight:15000,volume:80000,freight:120,est:18,price:400},tight:{sell:'SP',cust:'BA',est:7,freight:50,price:120},new:{prior_n:0,est:14}};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{Object.entries(S[b.dataset.s]).forEach(([k,v])=>{const e=$(k);if(e)e.value=v});sync();run()});
+async function run(){
+  const b={cust:$('cust').value,sell:$('sell').value,cat:$('cat').value};['price','freight','weight','volume','est','prior_n','prior_late','photos'].forEach(k=>b[k]=+$(k).value);
+  $('go').textContent='Menganalisis…';
+  try{const r=await (await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json();
+    const max=Math.max(...r.factors.map(f=>Math.abs(f.value)),.01);
+    $('out').innerHTML=`<div class="res"><small>HASIL KLASIFIKASI AI</small><h5 style="color:${r.flag?'var(--red)':'var(--grn)'}">${r.flag?'⚠️ Risiko Terlambat Tinggi':'✅ Risiko Terlambat Rendah'}</h5>
+    <div class="bar"><i style="width:${r.score*100}%;background:${r.flag?'var(--red)':'var(--grn)'}"></i><u style="left:${r.thr*100}%"></u></div>
+    <div class="meta"><span>Skor ${r.score.toFixed(3)}</span><span>Ambang ${r.thr.toFixed(3)}</span></div>
+    <div class="meta" style="margin-top:6px"><span>Jarak ±${fmt(Math.round(r.distance))} km</span><span>Dasar ${pc(r.base)}${r.route&&r.route.size>=30?' · Rute '+pc(r.route.mean):''}</span></div>
+    <div class="fac"><small>FAKTOR UTAMA</small>${r.factors.map(f=>`<div title="${f.note}"><span>${f.name}</span><b><i style="${f.value>0?'left:50%;background:var(--red)':'right:50%;background:var(--grn)'};width:${Math.abs(f.value)/max*50}%"></i></b></div>`).join('')}</div></div>`;
+  }catch(e){$('out').innerHTML='<div class="res">Server tidak merespons. Pastikan <code>python server.py</code> berjalan.</div>'}
+  $('go').textContent='→ Analisis Risiko Sekarang'}
+$('go').onclick=run;['price','freight','est'].forEach(k=>$(k).oninput=sync);
+$('sell').onchange=$('cust').onchange=routeDefaults;$('cat').onchange=catDefaults;
+(async()=>{O=await (await fetch('/api/options')).json();
+  fill($('sell'),O.sell,'SP');fill($('cust'),O.cust,'BA');fill($('cat'),Object.keys(O.cats).sort(),'health_beauty');routeDefaults();catDefaults();
+  $('s-n').textContent=fmt(O.n);$('s-b').textContent=pc(O.base);$('s-f').textContent=O.n_features;$('v-pr').textContent=O.metrics.pr_auc.toFixed(3)+' (dasar '+O.metrics.baseline_pr_auc.toFixed(3)+')';
+  const m=await (await fetch('/api/models')).json(),f=x=>x==null?'–':x.toFixed(3);
+  $('mt').innerHTML=m.map(r=>{const best=/xgb/i.test(r.label);return `<tr class="${best?'best':''}"><td>${r.label}</td><td>${f(r.pr_auc)}</td><td>${f(r.roc_auc)}</td><td>${f(r.recall_late)}</td><td>${f(r.precision_late)}</td><td>${f(r.f1_late)}</td><td>${best?'<span class="pill">Terpilih</span>':'Benchmark'}</td></tr>`}).join('')})();
+</script>
+</body>
+</html>
